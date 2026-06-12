@@ -1,0 +1,46 @@
+# 复制为 config.yaml 后修改，config.yaml 不会进 git
+fetch:
+  primary: akshare              # akshare | sina
+  fallback: sina
+  interval_trading_sec: 30      # 交易时段拉取间隔
+  interval_off_sec: 300         # 非交易时段拉取间隔
+  skip_holidays: true           # 节假日跳过
+
+notifier:
+  # 推送通道选 dingtalk 或 wechat_work 配置其中一个即可
+  dingtalk:
+    # 钉钉群机器人完整 webhook URL（含 ?access_token=...）
+    webhook: "https://oapi.dingtalk.com/robot/send?access_token=REPLACE_ME"
+    # 加签密钥（建机器人选"加签"模式时拿到，以 SEC 开头）；
+    # 若选"自定义关键词"模式可留空，notifier 会自动在消息前加 [金价提醒]
+    secret: null
+    cooldown_sec: 1800          # 同一规则 30 分钟内不重复推送
+
+  # 如果想用企微就把上面 dingtalk 整段删掉，启用下面这段
+  # wechat_work:
+  #   webhook_key: "REPLACE_ME_WITH_YOUR_KEY"
+  #   cooldown_sec: 1800
+
+# Phase 1 支持 threshold 和 daily_report 两种规则
+rules:
+  - type: threshold
+    name: "突破 580 卖一档"
+    above: 580
+    enabled: true
+
+  - type: threshold
+    name: "跌破 550 加仓"
+    below: 550
+    enabled: true
+
+  - type: daily_report
+    name: "早间播报"
+    cron: "0 9 * * 1-5"         # 工作日 9:00
+    enabled: true
+
+# 持仓（Phase 2 移到数据库，先放配置里方便算浮盈）
+positions:
+  - buy_price: 572.10
+    weight_gram: 10
+    buy_time: "2026-04-15"
+    note: "首次建仓"

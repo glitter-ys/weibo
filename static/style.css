@@ -1,0 +1,197 @@
+:root {
+  --bg: #fafafa;
+  --panel: #fff;
+  --border: #e5e5e5;
+  --muted: #888;
+  --text: #1d1d1d;
+  --primary: #c8a85c;
+  --up: #d33b3b;
+  --down: #2a8a3a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.brand h1 { margin: 0; font-size: 18px; }
+.brand small { color: var(--muted); }
+.status { display: flex; align-items: center; gap: 16px; }
+.price { font-size: 32px; font-weight: 600; color: var(--primary); font-variant-numeric: tabular-nums; }
+.price .unit { font-size: 14px; color: var(--muted); margin-left: 4px; font-weight: normal; }
+.status .meta { display: flex; flex-direction: column; gap: 2px; text-align: right; }
+.change { font-weight: 600; font-variant-numeric: tabular-nums; }
+.change.up { color: var(--up); }
+.change.down { color: var(--down); }
+.muted { color: var(--muted); font-size: 12px; }
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.tabs button {
+  padding: 12px 16px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.tabs button.active { color: var(--text); border-bottom-color: var(--primary); }
+
+main { padding: 24px; max-width: 1200px; margin: 0 auto; }
+
+.tab { display: none; }
+.tab.active { display: block; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.row h2 { margin: 0; font-size: 16px; }
+
+.range-buttons { display: flex; gap: 4px; }
+.range-buttons button {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  cursor: pointer;
+  border-radius: 4px;
+}
+.range-buttons button.active {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+#echart {
+  height: 520px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  text-align: left;
+  padding: 10px 12px;
+  background: #f5f5f5;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafafa; }
+
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 13px;
+}
+button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+button.danger {
+  color: var(--up);
+}
+
+.summary {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+dialog {
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  padding: 24px;
+  min-width: 380px;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.3); }
+dialog h3 { margin-top: 0; }
+dialog label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+dialog input, dialog select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+}
+dialog fieldset {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+}
+dialog legend { font-size: 12px; color: var(--muted); padding: 0 4px; }
+dialog .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  background: #f0f0f0;
+  color: var(--muted);
+}
+.badge.sent { background: #e6f4ea; color: var(--down); }
+.badge.failed { background: #fce8e6; color: var(--up); }
+
+.pnl-up { color: var(--up); }
+.pnl-down { color: var(--down); }

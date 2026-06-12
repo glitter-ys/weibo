@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# 本地配置和数据
+config.yaml
+data/
+*.db
+*.db-journal
+
+.DS_Store
+.idea/
+.vscode/
